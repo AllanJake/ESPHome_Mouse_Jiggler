@@ -22,7 +22,8 @@
 
 #include <stdbool.h>
 
-#include "nimble/ble.h"
+//#include "nimble/ble.h"
+#include "host/ble_gatt.h"
 #include "host/ble_hs.h"
 #include "host/ble_uuid.h"
 #include "services/gatt/ble_svc_gatt.h"
@@ -182,7 +183,7 @@ extern "C" {
 
 // HID feature flags
 //#define HID_KBD_FLAGS                   HID_FLAGS_NORMALLY_CONNECTABLE
-#define HID_KBD_FLAGS                   HID_FLAGS_REMOTE_WAKE
+#define HID_KBD_FLAGS                   (HID_FLAGS_REMOTE_WAKE | HID_FLAGS_NORMALLY_CONNECTABLE)
 
 #define HI_UINT16(a) (((a) >> 8) & 0xFF)
 #define LO_UINT16(a) ((a) & 0xFF)
@@ -192,7 +193,7 @@ extern "C" {
 #define NVS_IO_CAP_NUM "io_cap_number"
 #define DEFAULT_IO_CAP BLE_HS_IO_NO_INPUT_OUTPUT
 
-#define HID_KEYBOARD_APPEARENCE         0x03c2 // appearance field in advertising packet
+#define HID_MOUSE_APPEARENCE         0x03c2 // appearance field in advertising packet
 
 struct ble_hs_cfg;
 struct ble_gatt_register_ctxt;

@@ -36,112 +36,6 @@ const uint8_t Hid_report_map[] = {
     0x81, 0x06,  //     Input (Data, Variable, Relative) - X coordinate, Y coordinate, wheel
     0xC0,        //   End Collection
     0xC0,        // End Collection
-
-    /*** KEYBOARD REPORT ***/
-    0x05, 0x01,  // Usage Pg (Generic Desktop)
-    0x09, 0x06,  // Usage (Keyboard)
-    0xA1, 0x01,  // Collection: (Application)
-    0x85, 0x02,  // Report Id (2)
-    //
-    0x05, 0x07,  //   Usage Pg (Key Codes)
-    0x19, 0xE0,  //   Usage Min (224)
-    0x29, 0xE7,  //   Usage Max (231)
-    0x15, 0x00,  //   Log Min (0)
-    0x25, 0x01,  //   Log Max (1)
-    //
-    //   Modifier byte
-    0x75, 0x01,  //   Report Size (1)
-    0x95, 0x08,  //   Report Count (8)
-    0x81, 0x02,  //   Input: (Data, Variable, Absolute)
-    //
-    //   Reserved byte
-    0x95, 0x01,  //   Report Count (1)
-    0x75, 0x08,  //   Report Size (8)
-    0x81, 0x01,  //   Input: (Constant)
-    //
-    //   LED report
-    0x95, 0x05,  //   Report Count (5)
-    0x75, 0x01,  //   Report Size (1)
-    0x05, 0x08,  //   Usage Pg (LEDs)
-    0x19, 0x01,  //   Usage Min (1)
-    0x29, 0x05,  //   Usage Max (5)
-    0x91, 0x02,  //   Output: (Data, Variable, Absolute)
-    //
-    //   LED report padding
-    0x95, 0x01,  //   Report Count (1)
-    0x75, 0x03,  //   Report Size (3)
-    0x91, 0x01,  //   Output: (Constant)
-    //
-    //   Key arrays (6 bytes)
-    0x95, 0x06,  //   Report Count (6)
-    0x75, 0x08,  //   Report Size (8)
-    0x15, 0x00,  //   Log Min (0)
-    0x25, 0x65,  //   Log Max (101)
-    0x05, 0x07,  //   Usage Pg (Key Codes)
-    0x19, 0x00,  //   Usage Min (0)
-    0x29, 0x65,  //   Usage Max (101)
-    0x81, 0x00,  //   Input: (Data, Array)
-    //
-    0xC0,        // End Collection
-    //
-    /*** CONSUMER DEVICE REPORT ***/
-    0x05, 0x0C,   // Usage Pg (Consumer Devices)
-    0x09, 0x01,   // Usage (Consumer Control)
-    0xA1, 0x01,   // Collection (Application)
-    0x85, 0x03,   // Report Id (3)
-    0x09, 0x02,   //   Usage (Numeric Key Pad)
-    0xA1, 0x02,   //   Collection (Logical)
-    0x05, 0x09,   //     Usage Pg (Button)
-    0x19, 0x01,   //     Usage Min (Button 1)
-    0x29, 0x0A,   //     Usage Max (Button 10)
-    0x15, 0x01,   //     Logical Min (1)
-    0x25, 0x0A,   //     Logical Max (10)
-    0x75, 0x04,   //     Report Size (4)
-    0x95, 0x01,   //     Report Count (1)
-    0x81, 0x00,   //     Input (Data, Ary, Abs)
-    0xC0,         //   End Collection
-    0x05, 0x0C,   //   Usage Pg (Consumer Devices)
-    0x09, 0x86,   //   Usage (Channel)
-    0x15, 0xFF,   //   Logical Min (-1)
-    0x25, 0x01,   //   Logical Max (1)
-    0x75, 0x02,   //   Report Size (2)
-    0x95, 0x01,   //   Report Count (1)
-    0x81, 0x46,   //   Input (Data, Var, Rel, Null)
-    0x09, 0xE9,   //   Usage (Volume Up)
-    0x09, 0xEA,   //   Usage (Volume Down)
-    0x15, 0x00,   //   Logical Min (0)
-    0x75, 0x01,   //   Report Size (1)
-    0x95, 0x02,   //   Report Count (2)
-    0x81, 0x02,   //   Input (Data, Var, Abs)
-    0x09, 0xE2,   //   Usage (Mute)
-    0x09, 0x30,   //   Usage (Power)
-    0x09, 0x83,   //   Usage (Recall Last)
-    0x09, 0x81,   //   Usage (Assign Selection)
-    0x09, 0xB0,   //   Usage (Play)
-    0x09, 0xB1,   //   Usage (Pause)
-    0x09, 0xB2,   //   Usage (Record)
-    0x09, 0xB3,   //   Usage (Fast Forward)
-    0x09, 0xB4,   //   Usage (Rewind)
-    0x09, 0xB5,   //   Usage (Scan Next)
-    0x09, 0xB6,   //   Usage (Scan Prev)
-    0x09, 0xB7,   //   Usage (Stop)
-    0x15, 0x01,   //   Logical Min (1)
-    0x25, 0x0C,   //   Logical Max (12)
-    0x75, 0x04,   //   Report Size (4)
-    0x95, 0x01,   //   Report Count (1)
-    0x81, 0x00,   //   Input (Data, Ary, Abs)
-    0x09, 0x80,   //   Usage (Selection)
-    0xA1, 0x02,   //   Collection (Logical)
-    0x05, 0x09,   //     Usage Pg (Button)
-    0x19, 0x01,   //     Usage Min (Button 1)
-    0x29, 0x03,   //     Usage Max (Button 3)
-    0x15, 0x01,   //     Logical Min (1)
-    0x25, 0x03,   //     Logical Max (3)
-    0x75, 0x02,   //     Report Size (2)
-    0x81, 0x00,   //     Input (Data, Ary, Abs)
-    0xC0,         //   End Collection
-    0x81, 0x03,   //   Input (Const, Var, Abs)
-    0xC0,         // End Collection
 };
 
 size_t Hid_report_map_size = sizeof(Hid_report_map);
@@ -307,110 +201,14 @@ const struct ble_gatt_svc_def Gatt_svr_svcs[] = {
                 .arg = (void *)HANDLE_HID_MOUSE_REPORT,
                 .val_handle = &Svc_char_handles[HANDLE_HID_MOUSE_REPORT],
                 .flags = MY_NOTIFY_FLAGS,
-                .min_key_size = DEFAULT_MIN_KEY_SIZE,
+                //.min_key_size = DEFAULT_MIN_KEY_SIZE,
                 .descriptors = (struct ble_gatt_dsc_def[]) { {
                     /* Report Reference Descriptor */
                     .uuid = BLE_UUID16_DECLARE(GATT_UUID_RPT_REF_DESCR),
                     .att_flags = BLE_ATT_F_READ,
                     .access_cb = ble_svc_report_access,
                     .arg = (void *)HANDLE_HID_MOUSE_REPORT,
-                    .min_key_size = DEFAULT_MIN_KEY_SIZE,
-                }, {
-                    0, /* No more descriptors in this characteristic. */
-                } },
-            }, {
-            /*** Keyboard hid report */
-                .uuid = BLE_UUID16_DECLARE(GATT_UUID_HID_REPORT),
-                .access_cb = ble_svc_report_access,
-                .arg = (void *)HANDLE_HID_KB_IN_REPORT,
-                .val_handle = &Svc_char_handles[HANDLE_HID_KB_IN_REPORT],
-                .flags = MY_NOTIFY_FLAGS,
-                .min_key_size = DEFAULT_MIN_KEY_SIZE,
-                .descriptors = (struct ble_gatt_dsc_def[]) { {
-                    /* Report Reference Descriptor */
-                    .uuid = BLE_UUID16_DECLARE(GATT_UUID_RPT_REF_DESCR),
-                    .att_flags = BLE_ATT_F_READ,
-                    .access_cb = ble_svc_report_access,
-                    .arg = (void *)HANDLE_HID_KB_IN_REPORT,
-                    .min_key_size = DEFAULT_MIN_KEY_SIZE,
-                }, {
-                    0, /* No more descriptors in this characteristic. */
-                } },
-            }, {
-            /*** Keyboard hid out (LED IN/OUT) report */
-                .uuid = BLE_UUID16_DECLARE(GATT_UUID_HID_REPORT),
-                .access_cb = ble_svc_report_access,
-                .arg = (void *)HANDLE_HID_KB_OUT_REPORT,
-                .val_handle = &Svc_char_handles[HANDLE_HID_KB_OUT_REPORT],
-                .flags = BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_WRITE | BLE_GATT_CHR_F_WRITE_NO_RSP,
-                .min_key_size = DEFAULT_MIN_KEY_SIZE,
-                .descriptors = (struct ble_gatt_dsc_def[]) { {
-                    /* Report Reference Descriptor */
-                    .uuid = BLE_UUID16_DECLARE(GATT_UUID_RPT_REF_DESCR),
-                    .att_flags = BLE_ATT_F_READ,
-                    .access_cb = ble_svc_report_access,
-                    .arg = (void *)HANDLE_HID_KB_OUT_REPORT,
-                    .min_key_size = DEFAULT_MIN_KEY_SIZE,
-                }, {
-                    0, /* No more descriptors in this characteristic. */
-                } },
-            }, {
-            /*** Consumer control hid report */
-                .uuid = BLE_UUID16_DECLARE(GATT_UUID_HID_REPORT),
-                .access_cb = ble_svc_report_access,
-                .arg = (void *)HANDLE_HID_CC_REPORT,
-                .val_handle = &Svc_char_handles[HANDLE_HID_CC_REPORT],
-                .flags = MY_NOTIFY_FLAGS,
-                .min_key_size = DEFAULT_MIN_KEY_SIZE,
-                .descriptors = (struct ble_gatt_dsc_def[]) { {
-                    /* Report Reference Descriptor */
-                    .uuid = BLE_UUID16_DECLARE(GATT_UUID_RPT_REF_DESCR),
-                    .att_flags = BLE_ATT_F_READ,
-                    .access_cb = ble_svc_report_access,
-                    .arg = (void *)HANDLE_HID_CC_REPORT,
-                    .min_key_size = DEFAULT_MIN_KEY_SIZE,
-                }, {
-                    0, /* No more descriptors in this characteristic. */
-                } },
-            }, {
-            /*** Keyboard input boot hid report */
-                .uuid = BLE_UUID16_DECLARE(GATT_UUID_HID_BT_KB_INPUT),
-                .access_cb = ble_svc_report_access,
-                .arg = (void *)HANDLE_HID_BOOT_KB_IN_REPORT,
-                .val_handle = &Svc_char_handles[HANDLE_HID_BOOT_KB_IN_REPORT],
-                .flags = MY_NOTIFY_FLAGS,
-                NO_DESCR_MKS,
-            }, {
-            /*** Keyboard output boot hid report */
-                .uuid = BLE_UUID16_DECLARE(GATT_UUID_HID_BT_KB_OUTPUT),
-                .access_cb = ble_svc_report_access,
-                .arg = (void *)HANDLE_HID_BOOT_KB_OUT_REPORT,
-                .val_handle = &Svc_char_handles[HANDLE_HID_BOOT_KB_OUT_REPORT],
-                .flags = BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_WRITE | BLE_GATT_CHR_F_WRITE_NO_RSP,
-                NO_DESCR_MKS,
-            }, {
-            /*** Mouse input boot hid report */
-                .uuid = BLE_UUID16_DECLARE(GATT_UUID_HID_BT_MOUSE_INPUT),
-                .access_cb = ble_svc_report_access,
-                .arg = (void *)HANDLE_HID_BOOT_MOUSE_REPORT,
-                .val_handle = &Svc_char_handles[HANDLE_HID_BOOT_MOUSE_REPORT],
-                .flags = MY_NOTIFY_FLAGS,
-                NO_DESCR_MKS,
-            }, {
-            /*** Feature hid report */
-                .uuid = BLE_UUID16_DECLARE(GATT_UUID_HID_REPORT),
-                .access_cb = ble_svc_report_access,
-                .arg = (void *)HANDLE_HID_FEATURE_REPORT,
-                .val_handle = &Svc_char_handles[HANDLE_HID_FEATURE_REPORT],
-                .flags = BLE_GATT_CHR_F_READ | BLE_GATT_CHR_F_WRITE,
-                .min_key_size = DEFAULT_MIN_KEY_SIZE,
-                .descriptors = (struct ble_gatt_dsc_def[]) { {
-                    /* Report Reference Descriptor */
-                    .uuid = BLE_UUID16_DECLARE(GATT_UUID_RPT_REF_DESCR),
-                    .att_flags = BLE_ATT_F_READ,
-                    .access_cb = ble_svc_report_access,
-                    .arg = (void *)HANDLE_HID_FEATURE_REPORT,
-                    .min_key_size = DEFAULT_MIN_KEY_SIZE,
+                    //.min_key_size = DEFAULT_MIN_KEY_SIZE,
                 }, {
                     0, /* No more descriptors in this characteristic. */
                 } },
@@ -442,11 +240,7 @@ uint8_t  HidProtocolMode = HID_PROTOCOL_MODE_REPORT;
 
 /* Report reference table, byte 0 - report id from report map, byte 1 - report type (in,out,feature)*/
 struct report_reference_table Hid_report_ref_data[] = {
-    { .id = HANDLE_HID_MOUSE_REPORT,    .hidReportRef = { HID_RPT_ID_MOUSE_IN,  HID_REPORT_TYPE_INPUT   }},
-    { .id = HANDLE_HID_KB_IN_REPORT,    .hidReportRef = { HID_RPT_ID_KB_IN,     HID_REPORT_TYPE_INPUT   }},
-    { .id = HANDLE_HID_KB_OUT_REPORT,   .hidReportRef = { HID_RPT_ID_KB_IN,     HID_REPORT_TYPE_OUTPUT  }},
-    { .id = HANDLE_HID_CC_REPORT,       .hidReportRef = { HID_RPT_ID_CC_IN,     HID_REPORT_TYPE_INPUT   }},
-    { .id = HANDLE_HID_FEATURE_REPORT,  .hidReportRef = { HID_RPT_ID_FEATURE,   HID_REPORT_TYPE_FEATURE }},
+    { .id = HANDLE_HID_MOUSE_REPORT,    .hidReportRef = { HID_RPT_ID_MOUSE_IN,  HID_REPORT_TYPE_INPUT   }}
 };
 size_t Hid_report_ref_data_count = sizeof(Hid_report_ref_data)/sizeof(Hid_report_ref_data[0]);
 

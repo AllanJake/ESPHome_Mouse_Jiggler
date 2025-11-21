@@ -5,7 +5,6 @@
 #include "freertos/semphr.h"
 
 #include "gatt_svr.h"
-#include "gpio_func.h"
 
 static const char *tag = "NimBLEKBD_HIDFUNC";
 
@@ -32,7 +31,7 @@ static uint8_t
     CC_buffer[HIDD_LE_REPORT_CC_SIZE],
     /* Keyboard out report keeps data for leds in one byte
     LEDS: bit 0 NUM LOCK, 1 CAPS LOCK, 2 SCROLL LOCK, 3 COMPOSE, 4 KANA, 5 to 7 RESERVED (zeroes) */
-    Leds_buffer[HIDD_LE_REPORT_KB_OUT_SIZE],
+    //Leds_buffer[HIDD_LE_REPORT_KB_OUT_SIZE],
     /* battery level */
     Battery_level[] = { BATTERY_DEFAULT_LEVEL, },
     /* Feature data - custom data for this device */
@@ -62,13 +61,13 @@ static struct hid_notify_data {
         .buffer_size = HIDD_LE_REPORT_KB_IN_SIZE,
         .can_indicate = false, .can_notify= false
     },
-    {   .name = "leds",
-        .handle_num = HANDLE_HID_KB_OUT_REPORT,
-        .handle_boot_num = HANDLE_HID_BOOT_KB_OUT_REPORT,
-        .buffer = Leds_buffer,
-        .buffer_size = HIDD_LE_REPORT_KB_OUT_SIZE,
-        .can_indicate = false, .can_notify= false
-    },
+//    {   .name = "leds",
+//        .handle_num = HANDLE_HID_KB_OUT_REPORT,
+//        .handle_boot_num = HANDLE_HID_BOOT_KB_OUT_REPORT,
+//        .buffer = Leds_buffer,
+//        .buffer_size = HIDD_LE_REPORT_KB_OUT_SIZE,
+//        .can_indicate = false, .can_notify= false
+//    },
     {   .name = "consumer control",
         .handle_num = HANDLE_HID_CC_REPORT,
         .handle_boot_num = HANDLE_HID_CC_REPORT,
@@ -298,7 +297,7 @@ hid_write_buffer(struct os_mbuf *buf, int handle_num)
         if (rc == 0) {
             if (handle_num == HANDLE_HID_KB_OUT_REPORT) {
                 // change LEDs level when Keyboard out report received
-                set_leds(Leds_buffer[0]);
+                //set_leds(Leds_buffer[0]);
             }
         }
     } else {
@@ -372,9 +371,9 @@ hid_send_report(int report_handle_num)
 
         case SEND_METHOD_STD:
             if (Notify_data_reports[report_idx].can_indicate) {
-                rc = ble_gattc_indicate(My_hid_dev.conn_handle, send_handle);
+                rc = ble_gatts_indicate(My_hid_dev.conn_handle, send_handle);
             } else if (Notify_data_reports[report_idx].can_notify) {
-                rc = ble_gattc_notify(My_hid_dev.conn_handle, send_handle);
+                rc = ble_gatts_notify(My_hid_dev.conn_handle, send_handle);
             }
             break;
 
@@ -423,6 +422,7 @@ hid_mouse_change_key(int cmd, int8_t move_x, int8_t move_y, bool pressed)
     if (lock_hid_data() == 0) {
 
         switch (cmd) {
+            case 0:
             case HID_MOUSE_NONE:
                 break;
             case HID_MOUSE_LEFT:

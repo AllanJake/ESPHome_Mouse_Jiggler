@@ -1,2 +1,4 @@
 build/
 spiffs.bin
+.esphome/
+venv/

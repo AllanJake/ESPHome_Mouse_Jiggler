@@ -59,6 +59,8 @@ hid_svr_chr_access(uint16_t conn_handle, uint16_t attr_handle,
     ESP_LOGI("", "%s: UUID %04X attr %04X arg %d op %d", __FUNCTION__,
         uuid16, attr_handle, (int)arg, ctxt->op);
 
+    
+
     switch (uuid16) {
 
     case GATT_UUID_HID_INFORMATION:
@@ -95,6 +97,10 @@ hid_svr_chr_access(uint16_t conn_handle, uint16_t attr_handle,
         }
 
         rc = os_mbuf_append(ctxt->om, Hid_report_map, Hid_report_map_size);
+
+        ESP_LOGI("gatt_svr.c", "Report Map Len: %d", Hid_report_map_size);
+        ESP_LOG_BUFFER_HEX_LEVEL("gatt_svr.c", Hid_report_map, Hid_report_map_size, ESP_LOG_INFO);
+        
         return rc == 0 ? 0 : BLE_ATT_ERR_INSUFFICIENT_RES;
     }
 
@@ -143,6 +149,7 @@ hid_svr_chr_access(uint16_t conn_handle, uint16_t attr_handle,
         ESP_LOGI(tag, "invalid UUID %02X", uuid16);
         break;
     }
+    
     return BLE_ATT_ERR_UNLIKELY;
 }
 
@@ -168,21 +175,14 @@ ble_svc_report_access(uint16_t conn_handle, uint16_t attr_handle,
                 ESP_LOGI(tag, "invalid op %d", ctxt->op);
                 break;
             }
-            int rpt_ind = -1;
-
-            for (int i = 0; i < Hid_report_ref_data_count; ++i) {
-                if ((int)Hid_report_ref_data[i].id == handle_num) {
-                    rpt_ind = i;
-                    break;
-                }
-            }
-            if (rpt_ind != -1) {
+            
+            if (handle_num == HANDLE_HID_MOUSE_REPORT) {
+                // HID_REPORT_REF_LEN should be 2 bytes: {ReportID, ReportType}
                 rc = os_mbuf_append(ctxt->om,
-                    (uint8_t *)Hid_report_ref_data[rpt_ind].hidReportRef,
-                    HID_REPORT_REF_LEN);
-                if (rc) {
-                    rc = BLE_ATT_ERR_INSUFFICIENT_RES;
-                }
+                        (uint8_t *)Hid_report_ref_data[0].hidReportRef,
+                        HID_REPORT_REF_LEN);
+                
+                if (rc) rc = BLE_ATT_ERR_INSUFFICIENT_RES;
             } else {
                 rc = BLE_ATT_ERR_UNLIKELY;
             }
@@ -193,29 +193,20 @@ ble_svc_report_access(uint16_t conn_handle, uint16_t attr_handle,
         /* reports read */
         if (ctxt->op == BLE_GATT_ACCESS_OP_READ_CHR && (
                 (uuid16 == GATT_UUID_HID_REPORT)            ||
-                (uuid16 == GATT_UUID_HID_BT_MOUSE_INPUT)    ||
-                (uuid16 == GATT_UUID_HID_BT_KB_INPUT)       ||
-                (uuid16 == GATT_UUID_HID_BT_KB_OUTPUT)      )) {
-            rc = hid_read_buffer(ctxt->om, handle_num);
-            if (rc) {
-                rc = BLE_ATT_ERR_INSUFFICIENT_RES;
+                (uuid16 == GATT_UUID_HID_BT_MOUSE_INPUT))) 
+        {
+            if (handle_num != HANDLE_HID_MOUSE_REPORT) {
+                rc = BLE_ATT_ERR_UNLIKELY;
+                break;
             }
+
+            rc = hid_read_buffer(ctxt->om, handle_num);
+            if (rc) rc = BLE_ATT_ERR_INSUFFICIENT_RES;
             break;
         }
 
-        // keyboard out report (leds in/out)
         if (ctxt->op == BLE_GATT_ACCESS_OP_WRITE_CHR) {
-            switch (handle_num) {
-                case HANDLE_HID_KB_OUT_REPORT:
-                case HANDLE_HID_FEATURE_REPORT:
-                    rc = hid_write_buffer(ctxt->om, handle_num);
-                    if (rc) {
-                        rc = BLE_ATT_ERR_INSUFFICIENT_RES;
-                    }
-                    break;
-                default:
-                    rc = BLE_ATT_ERR_INSUFFICIENT_RES;
-            }
+            rc = BLE_ATT_ERR_UNLIKELY;
             break;
         }
 

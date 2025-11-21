@@ -2,13 +2,15 @@
 #include "esp_log.h"
 
 /* BLE */
-#include "console/console.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 
 #include "esp_mac.h"
 #include "gatt_svr.h"
 #include "hid_func.h"
+#include "ble_func.h"
+
+
 
 #define MAC2STR_REV(a) (a)[5], (a)[4], (a)[3], (a)[2], (a)[1], (a)[0]
 
@@ -18,6 +20,50 @@ static int bleprph_gap_event(struct ble_gap_event *event, void *arg);
 static uint8_t own_addr_type;
 
 volatile bool s_is_connected = false;
+
+/* for nvs_storage*/
+#define LOCAL_NAMESPACE "storage"
+
+
+#if ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(4, 0, 0)
+typedef  nvs_handle nvs_handle_t;
+#endif
+nvs_handle_t Nvs_storage_handle = 0;
+
+
+void mouse_movement_task(void *pvParameters) {
+    ESP_LOGI(tag, "mouse movement task started");
+    while (1) {
+        if (s_is_connected) {
+            hid_mouse_change_key(HID_MOUSE_NONE, 20, 0, true);
+            vTaskDelay(pdMS_TO_TICKS(5000));
+            hid_mouse_change_key(HID_MOUSE_NONE, -20, 0, true);
+            vTaskDelay(pdMS_TO_TICKS(5000));
+        }
+        else {
+            vTaskDelay(pdMS_TO_TICKS(2000));
+
+        }
+    }
+}
+
+void ble_hid_start(void) {
+    esp_err_t ret = nvs_flash_init();
+    if (ret == ESP_ERR_NVS_NO_FREE_PAGES || ret == ESP_ERR_NVS_NEW_VERSION_FOUND) {
+        ESP_ERROR_CHECK(nvs_flash_erase());
+        ret = nvs_flash_init();
+    }
+    ESP_ERROR_CHECK(ret);
+    ESP_ERROR_CHECK( nvs_open(LOCAL_NAMESPACE, NVS_READWRITE, &Nvs_storage_handle) );
+
+    BaseType_t result = xTaskCreate(mouse_movement_task, "mouse_task", 4096, NULL, 1, NULL);
+    if (result != pdPASS) {
+        ESP_LOGE(tag, "Failed to create movement task (err=%ld)", result);
+    }
+
+    ble_init();
+    ESP_LOGI(tag, "BLE init ok, waiting for buttons ...");
+}
 
 /**
  * Logs information about a connection to the console.
@@ -100,7 +146,7 @@ bleprph_advertise(void)
     fields.name_len = strlen(name);
     fields.name_is_complete = 1;
 
-    fields.appearance = HID_KEYBOARD_APPEARENCE;
+    fields.appearance = HID_MOUSE_APPEARENCE;
     fields.appearance_is_present = 1;
 
     fields.uuids16 = (ble_uuid16_t[]) {
@@ -127,6 +173,8 @@ bleprph_advertise(void)
         ESP_LOGE(tag, "error setting advertisement data; rc=%d", rc);
         return;
     }
+
+    ble_gap_adv_stop();
 
     /* Begin advertising. */
     memset(&adv_params, 0, sizeof adv_params);
@@ -366,7 +414,7 @@ ble_init()
     ble_hs_cfg.store_status_cb = ble_store_util_status_rr;
 
     // set to BLE_SM_IO_CAP_NO_IO ton bond with no questions
-    ble_hs_cfg.sm_io_cap = CONFIG_EXAMPLE_IO_TYPE;
+    ble_hs_cfg.sm_io_cap = 3;
 
 #ifdef CONFIG_EXAMPLE_DISP_PASSWD
 #if (CONFIG_EXAMPLE_DISP_PASSWD >99999 && CONFIG_EXAMPLE_DISP_PASSWD < 1000000)
@@ -400,7 +448,7 @@ ble_init()
     // assert(rc == 0);
 
     /* Set GAP appearance */
-    rc = ble_svc_gap_device_appearance_set(HID_KEYBOARD_APPEARENCE); /* HID Keyboard*/
+    rc = ble_svc_gap_device_appearance_set(HID_MOUSE_APPEARENCE); /* HID Keyboard*/
     assert(rc == 0);
 
     ble_store_config_init();
